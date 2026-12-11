@@ -1,0 +1,41 @@
+# HydroPlot Scientific & Visual Evaluation Rubric
+# Scientific correctness is a HARD PASS/FAIL GATE.
+# A figure failing any hard gate receives an overall task failure regardless of visual score.
+
+version: "1.0"
+
+hard_scientific_gates:
+  - id: data_alignment
+    description: "Input data are paired/aligned properly; NaN/missing values handled without fabrication or silent corruption."
+  - id: units_and_scale
+    description: "All physical axes and colorbars display accurate units; multi-panel comparisons use consistent scales."
+  - id: metric_correctness
+    description: "Reported hydrological/statistical metrics match exact reference formulas within numerical tolerance (e.g., 1e-2)."
+  - id: domain_encoding_validity
+    description: "No scientifically misleading encodings (e.g., asymmetric diverging bias bar, jet/rainbow on continuous rainfall, raw log(0), distorted geographic aspect ratio, unstated zero-rain handling)."
+  - id: execution_reproducibility
+    description: "Generated script executes cleanly without errors and reproduces the submitted figure."
+
+visual_quality_dimensions:
+  scale: "1 (poor) to 5 (publication-ready)"
+  dimensions:
+    - id: legibility_typography
+      weight: 0.25
+      description: "Readable font sizes, zero overlapping text, no clipped axis titles or colorbar labels."
+    - id: layout_hierarchy
+      weight: 0.25
+      description: "Clean multi-panel alignment, clear (a)/(b) labels, balanced whitespace, shared legends/colorbars."
+    - id: color_accessibility
+      weight: 0.20
+      description: "Perceptually uniform / CVD-safe palette, clear foreground-background contrast, redundant encoding where appropriate."
+    - id: scientific_clarity
+      weight: 0.20
+      description: "Key research takeaway is immediately legible; annotations support rather than clutter the data."
+    - id: export_compliance
+      weight: 0.10
+      description: "High resolution (>=300 DPI raster or clean vector), opaque white background, appropriate journal column aspect."
+
+blind_review_protocol:
+  - "Strip model/group identifiers (S00-S05) before human or judge-model visual scoring."
+  - "Randomize figure presentation order per task."
+  - "If an LLM-as-a-Judge is used, calibrate and report Spearman/Kendall rank correlation against human blind ratings on >=20% of samples."

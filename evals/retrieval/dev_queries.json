@@ -1,0 +1,60 @@
+{
+  "split": "dev",
+  "version": "1.0",
+  "queries": [
+    {
+      "id": "dev-01",
+      "category": "zh_multi_condition",
+      "query": "多源降水产品精度验证 密度散点图",
+      "purposes": ["model-evaluation", "product-comparison"],
+      "data_structures": ["paired-observations"],
+      "capabilities": ["kernel-density-estimation", "metric-calculation"],
+      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 1}
+    },
+    {
+      "id": "dev-02",
+      "category": "en_equivalent",
+      "query": "multi-product precipitation validation density scatter",
+      "purposes": ["model-evaluation", "product-comparison"],
+      "data_structures": ["paired-observations"],
+      "capabilities": ["kernel-density-estimation", "metric-calculation"],
+      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 1}
+    },
+    {
+      "id": "dev-03",
+      "category": "synonym_zh",
+      "query": "泰勒图 评估多个水文模型",
+      "purposes": ["skill-summary"],
+      "data_structures": ["paired-observations"],
+      "capabilities": ["taylor-statistics-computation"],
+      "relevant": {"taylor-diagram-001": 2}
+    },
+    {
+      "id": "dev-04",
+      "category": "spatial_error",
+      "query": "空间偏差分布图 干湿偏差",
+      "purposes": ["spatial-error-diagnosis"],
+      "data_structures": ["gridded"],
+      "capabilities": ["symmetric-diverging-scaling"],
+      "relevant": {"spatial-error-001": 2, "spatial-comparison-001": 1}
+    },
+    {
+      "id": "dev-05",
+      "category": "capability_zero_rain",
+      "query": "零降水 极端分位数 超越概率",
+      "purposes": ["probability-distribution-analysis"],
+      "data_structures": ["zero-inflated-positive"],
+      "capabilities": ["zero-precipitation-handling", "ecdf-and-quantile-calculation"],
+      "relevant": {"precip-cdf-quantile-001": 2}
+    },
+    {
+      "id": "dev-06",
+      "category": "out_of_scope_empty",
+      "query": "molecular docking protein folding 3D ribbon diagram",
+      "purposes": [],
+      "data_structures": [],
+      "capabilities": [],
+      "relevant": {}
+    }
+  ]
+}

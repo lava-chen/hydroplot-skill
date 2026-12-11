@@ -1,0 +1,233 @@
+# HydroPlot Skill Bilingual Synonyms & Domain Aliases
+# Used by scripts/search.py for deterministic query expansion without external APIs.
+# Each group represents semantically equivalent or tightly related terms (EN / ZH / abbreviations).
+
+version: "1.0"
+
+groups:
+  - id: precipitation
+    terms:
+      - precipitation
+      - rainfall
+      - precip
+      - prcp
+      - 降水
+      - 降雨
+      - 降水量
+      - 降水产品
+
+  - id: density_scatter
+    terms:
+      - density scatter
+      - density-scatter
+      - kde scatter
+      - hexbin
+      - 密度散点图
+      - 核密度散点
+      - 散点密度图
+      - 散点图
+
+  - id: evaluation
+    terms:
+      - evaluation
+      - validation
+      - accuracy
+      - verification
+      - assessment
+      - model-evaluation
+      - 精度验证
+      - 精度评估
+      - 模型评估
+      - 性能评估
+      - 验证
+
+  - id: multi_product
+    terms:
+      - multi-product
+      - multi-source
+      - product-comparison
+      - satellite precipitation
+      - imerg
+      - era5
+      - cmorph
+      - chirps
+      - 多源
+      - 多产品
+      - 多源降水
+      - 产品对比
+
+  - id: spatial_map
+    terms:
+      - spatial map
+      - spatial-map
+      - spatial distribution
+      - spatial pattern
+      - gridded map
+      - 空间分布
+      - 空间分布图
+      - 空间对比
+      - 空间格局
+      - 格点图
+
+  - id: spatial_error
+    terms:
+      - spatial error
+      - spatial-error-map
+      - bias map
+      - residual map
+      - difference map
+      - 空间误差
+      - 误差分布图
+      - 偏差分布
+      - 空间偏差
+
+  - id: taylor_diagram
+    terms:
+      - taylor diagram
+      - taylor-diagram
+      - taylor plot
+      - 泰勒图
+      - 泰勒散点图
+
+  - id: time_series
+    terms:
+      - time series
+      - time-series
+      - hydrograph
+      - temporal evolution
+      - daily series
+      - monthly series
+      - 时间序列
+      - 过程线
+      - 时序图
+      - 逐日降水
+      - 水文过程线
+
+  - id: heatmap
+    terms:
+      - heatmap
+      - matrix plot
+      - metric matrix
+      - correlation matrix
+      - 热力图
+      - 指标热力图
+      - 矩阵热力图
+      - 多指标热力图
+
+  - id: boxplot_error
+    terms:
+      - boxplot
+      - box plot
+      - violin plot
+      - violin-plot
+      - error distribution
+      - 箱线图
+      - 箱型图
+      - 小提琴图
+      - 误差分布
+
+  - id: ablation
+    terms:
+      - ablation
+      - ablation-study
+      - component analysis
+      - feature importance
+      - sensitivity
+      - 消融实验
+      - 消融对比
+      - 模块贡献
+      - 对比实验
+
+  - id: uncertainty
+    terms:
+      - uncertainty
+      - confidence interval
+      - credible interval
+      - ensemble spread
+      - prediction interval
+      - uncertainty-band
+      - 不确定性
+      - 置信区间
+      - 集合预报
+      - 误差带
+      - 区间图
+
+  - id: extreme_precip
+    terms:
+      - extreme precipitation
+      - extreme rainfall
+      - heavy rainfall
+      - storm event
+      - flood event
+      - rx1day
+      - r95p
+      - extreme-event-analysis
+      - 极端降水
+      - 暴雨
+      - 强降水
+      - 极端事件
+
+  - id: study_area
+    terms:
+      - study area
+      - basin map
+      - watershed
+      - catchment
+      - gauge network
+      - rain gauge
+      - station distribution
+      - basin-station-map
+      - 研究区
+      - 研究区概况图
+      - 流域图
+      - 流域站点
+      - 站点分布
+      - 地形高程
+
+  - id: probability_cdf
+    terms:
+      - cdf
+      - ecdf
+      - pdf
+      - quantile
+      - qq plot
+      - qq-plot
+      - exceedance probability
+      - frequency distribution
+      - 概率分布
+      - 累积分布
+      - 分位数图
+      - 超越概率
+      - 频率分布
+
+  - id: metrics
+    terms:
+      - kge
+      - nse
+      - rmse
+      - mae
+      - bias
+      - pbias
+      - cc
+      - r2
+      - pod
+      - far
+      - csi
+      - fbi
+      - 纳什效率系数
+      - 相关系数
+      - 均方根误差
+      - 相对偏差
+      - 命中率
+      - 空报率
+
+  - id: paired_obs
+    terms:
+      - paired observations
+      - paired-observations
+      - gauge vs satellite
+      - observed vs predicted
+      - obs vs sim
+      - 配对观测
+      - 站点观测
+      - 实测与模拟

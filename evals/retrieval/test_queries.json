@@ -1,0 +1,114 @@
+{
+  "split": "test",
+  "version": "1.0",
+  "queries": [
+    {
+      "id": "test-01",
+      "category": "en_zh_equiv_en",
+      "query": "compare satellite rainfall products against rain gauges",
+      "purposes": ["model-evaluation", "product-comparison"],
+      "data_structures": ["paired-observations"],
+      "capabilities": ["paired-data-validation", "metric-calculation"],
+      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 2, "precip-timeseries-001": 1}
+    },
+    {
+      "id": "test-02",
+      "category": "en_zh_equiv_zh",
+      "query": "对比卫星降雨产品与雨量站观测精度",
+      "purposes": ["model-evaluation", "product-comparison"],
+      "data_structures": ["paired-observations"],
+      "capabilities": ["paired-data-validation", "metric-calculation"],
+      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 2, "precip-timeseries-001": 1}
+    },
+    {
+      "id": "test-03",
+      "category": "synonym_study_area",
+      "query": "研究区概况图 流域地形与雨量站",
+      "purposes": ["study-area-overview"],
+      "data_structures": ["dem-elevation", "station"],
+      "capabilities": ["study-area-cartography"],
+      "relevant": {"basin-stations-001": 2}
+    },
+    {
+      "id": "test-04",
+      "category": "open_scientific_goal",
+      "query": "diagnose where precipitation products overestimate or underestimate across terrain",
+      "purposes": ["spatial-error-diagnosis"],
+      "data_structures": ["gridded"],
+      "capabilities": ["symmetric-diverging-scaling", "spatial-gridded-rendering"],
+      "relevant": {"spatial-error-001": 2, "spatial-comparison-001": 1}
+    },
+    {
+      "id": "test-05",
+      "category": "uncertainty_ensemble",
+      "query": "ensemble hydrological forecast confidence interval coverage",
+      "purposes": ["uncertainty-quantification"],
+      "data_structures": ["ensemble-forecast"],
+      "capabilities": ["ensemble-quantile-bands"],
+      "relevant": {"uncertainty-band-001": 2}
+    },
+    {
+      "id": "test-06",
+      "category": "extreme_storm_event",
+      "query": "暴雨强降水事件 时空分布 过程线",
+      "purposes": ["extreme-event-analysis"],
+      "data_structures": ["extreme-event-slice", "gridded"],
+      "capabilities": ["extreme-threshold-detection", "multi-panel-synchronization"],
+      "relevant": {"extreme-precip-001": 2, "precip-timeseries-001": 1}
+    },
+    {
+      "id": "test-07",
+      "category": "ablation_delta",
+      "query": "消融实验 模块贡献 相对基线变化",
+      "purposes": ["ablation-study"],
+      "data_structures": ["categorical-grouped"],
+      "capabilities": ["delta-effect-calculation", "baseline-comparison"],
+      "relevant": {"ablation-comparison-001": 2, "metric-heatmap-001": 1}
+    },
+    {
+      "id": "test-08",
+      "category": "multi_metric_matrix",
+      "query": "multi-basin KGE NSE evaluation matrix with significance",
+      "purposes": ["multi-metric-summary"],
+      "data_structures": ["multivariate-matrix"],
+      "capabilities": ["matrix-annotation", "significance-testing-overlay"],
+      "relevant": {"metric-heatmap-001": 2}
+    },
+    {
+      "id": "test-09",
+      "category": "error_distribution_elevation",
+      "query": "不同海拔带站点误差分布 箱线图",
+      "purposes": ["error-distribution-analysis"],
+      "data_structures": ["categorical-grouped", "station"],
+      "capabilities": ["grouped-distribution-comparison"],
+      "relevant": {"error-boxplot-001": 2}
+    },
+    {
+      "id": "test-10",
+      "category": "data_incompatibility_check",
+      "query": "precipitation distribution comparison",
+      "purposes": ["probability-distribution-analysis"],
+      "data_structures": ["unpaired", "zero-inflated-positive"],
+      "capabilities": ["zero-precipitation-handling"],
+      "relevant": {"precip-cdf-quantile-001": 2}
+    },
+    {
+      "id": "test-11",
+      "category": "spatial_climatology",
+      "query": "多源降水年均空间格局对比",
+      "purposes": ["spatial-pattern-analysis", "product-comparison"],
+      "data_structures": ["gridded", "multi-product"],
+      "capabilities": ["spatial-gridded-rendering", "multi-panel-synchronization"],
+      "relevant": {"spatial-comparison-001": 2, "spatial-error-001": 1}
+    },
+    {
+      "id": "test-12",
+      "category": "empty_no_match",
+      "query": "stock market candlestick options volatility smile",
+      "purposes": [],
+      "data_structures": [],
+      "capabilities": [],
+      "relevant": {}
+    }
+  ]
+}

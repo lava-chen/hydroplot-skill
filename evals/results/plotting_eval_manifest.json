@@ -1,0 +1,93 @@
+{
+  "status": "ready_for_llm_execution",
+  "executed_llm_runs": 0,
+  "note": "No external LLM API credentials configured in this environment. Manifest verified and ready for paired S00-S05 execution.",
+  "ablation_groups": [
+    {
+      "id": "S00",
+      "label": "No Skill"
+    },
+    {
+      "id": "S01",
+      "label": "Core SKILL.md only"
+    },
+    {
+      "id": "S02",
+      "label": "S01 + reference image retrieval"
+    },
+    {
+      "id": "S03",
+      "label": "S02 + catalog breakdown & domain guides"
+    },
+    {
+      "id": "S04",
+      "label": "S03 + executable recipes"
+    },
+    {
+      "id": "S05",
+      "label": "S04 + full verification loop"
+    }
+  ],
+  "retrieval_control_groups": [
+    {
+      "id": "C_BM25",
+      "label": "S05 with plain BM25 retrieval"
+    },
+    {
+      "id": "C_CAP",
+      "label": "S05 with capability-aware retrieval"
+    }
+  ],
+  "task_count": 5,
+  "tasks": [
+    {
+      "id": "plot-task-01",
+      "title": "Three-product daily rainfall evaluation (paired stations)",
+      "difficulty": "standard",
+      "requires_composition": false,
+      "scientific_assertions_count": 4
+    },
+    {
+      "id": "plot-task-02",
+      "title": "Spatial bias diagnosis over alpine catchment",
+      "difficulty": "standard",
+      "requires_composition": false,
+      "scientific_assertions_count": 3
+    },
+    {
+      "id": "plot-task-03",
+      "title": "Negative-correlation model skill Taylor diagram + bias audit",
+      "difficulty": "hard",
+      "requires_composition": false,
+      "scientific_assertions_count": 3
+    },
+    {
+      "id": "plot-task-04",
+      "title": "Zero-inflated rainfall tail comparison (unpaired climatology)",
+      "difficulty": "hard",
+      "requires_composition": false,
+      "scientific_assertions_count": 3
+    },
+    {
+      "id": "plot-task-05",
+      "title": "Composite diagnosis: spatial error + elevation-band boxplot",
+      "difficulty": "hard",
+      "requires_composition": true,
+      "scientific_assertions_count": 3
+    }
+  ],
+  "hard_scientific_gates": [
+    "data_alignment",
+    "units_and_scale",
+    "metric_correctness",
+    "domain_encoding_validity",
+    "execution_reproducibility"
+  ],
+  "visual_dimensions": [
+    "legibility_typography",
+    "layout_hierarchy",
+    "color_accessibility",
+    "scientific_clarity",
+    "export_compliance"
+  ]
+}

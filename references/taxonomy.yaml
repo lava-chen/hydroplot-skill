@@ -1,0 +1,191 @@
+# HydroPlot Skill Multi-Dimensional Taxonomy
+# All catalog entries MUST draw controlled vocabulary terms from this file.
+# Extend via Pull Request when introducing a genuinely new scientific category.
+
+version: "1.0"
+
+types:
+  - scatter
+  - density-scatter
+  - spatial-map
+  - spatial-error-map
+  - taylor-diagram
+  - time-series
+  - hydrograph
+  - heatmap
+  - boxplot
+  - violin-plot
+  - bar-comparison
+  - lollipop-chart
+  - uncertainty-band
+  - multi-panel-composite
+  - basin-station-map
+  - ecdf-plot
+  - qq-plot
+  - quantile-plot
+  - pdf-histogram
+  - idf-curve
+
+purposes:
+  - model-evaluation
+  - product-comparison
+  - spatial-pattern-analysis
+  - spatial-error-diagnosis
+  - skill-summary
+  - temporal-dynamics
+  - regime-comparison
+  - multi-metric-summary
+  - error-distribution-analysis
+  - ablation-study
+  - uncertainty-quantification
+  - extreme-event-analysis
+  - study-area-overview
+  - probability-distribution-analysis
+  - tail-behavior-analysis
+
+data_structure:
+  - paired-observations
+  - station
+  - gridded
+  - multi-product
+  - time-series-1d
+  - multivariate-matrix
+  - categorical-grouped
+  - ensemble-forecast
+  - spatial-vector
+  - dem-elevation
+  - zero-inflated-positive
+  - extreme-event-slice
+
+domains:
+  - hydrology
+  - precipitation
+  - meteorology
+  - remote-sensing
+  - geoscience
+  - climate
+  - hydrometeorology
+  - catchment-hydrology
+  - flood-analysis
+  - drought-analysis
+
+layout:
+  - single-panel
+  - multi-panel
+  - shared-axis
+  - shared-colorbar
+  - dual-axis
+  - polar-quadrant
+  - inset-map
+  - small-multiples
+  - matrix-grid
+  - split-panel
+
+elements:
+  - density-colorbar
+  - sequential-colorbar
+  - diverging-colorbar
+  - one-to-one-line
+  - regression-line
+  - metric-annotation
+  - significance-marker
+  - zero-reference-line
+  - confidence-band
+  - ensemble-spread
+  - basin-boundary
+  - river-network
+  - station-markers
+  - elevation-shading
+  - scale-bar
+  - north-arrow
+  - panel-labels
+  - std-dev-contours
+  - correlation-rays
+  - rmsd-contours
+  - threshold-line
+  - marginal-distribution
+  - quantile-markers
+
+capabilities:
+  - kernel-density-estimation
+  - hexbin-aggregation
+  - paired-data-validation
+  - regression-overlay
+  - metric-calculation
+  - multi-product-comparison
+  - spatial-gridded-rendering
+  - symmetric-diverging-scaling
+  - map-projection-handling
+  - taylor-statistics-computation
+  - polar-skill-rendering
+  - time-series-alignment
+  - rolling-window-smoothing
+  - seasonal-highlighting
+  - matrix-annotation
+  - significance-testing-overlay
+  - grouped-distribution-comparison
+  - delta-effect-calculation
+  - baseline-comparison
+  - ensemble-quantile-bands
+  - extreme-threshold-detection
+  - multi-panel-synchronization
+  - study-area-cartography
+  - zero-precipitation-handling
+  - ecdf-and-quantile-calculation
+  - log-scale-tail-rendering
+
+requirements:
+  - paired-numeric-observations
+  - consistent-units
+  - regular-latlon-grid
+  - valid-crs-metadata
+  - reference-observation-series
+  - datetime-index
+  - numeric-metric-matrix
+  - grouped-numeric-samples
+  - baseline-reference-row
+  - ensemble-members-or-bounds
+  - polygon-or-point-coordinates
+  - non-negative-values
+
+limitations:
+  - unsuitable-for-unpaired-data
+  - unsuitable-for-small-sample-kde
+  - unsuitable-for-irregular-swath-without-regridding
+  - hides-bias-magnitude
+  - unsuitable-for-negative-correlation-without-semicircle
+  - unsuitable-for-high-missing-rate-without-gap-handling
+  - unsuitable-for-unnormalized-cross-metric-colors
+  - unsuitable-for-multimodal-without-violin-or-points
+  - unsuitable-for-non-additive-ablations-without-ci
+  - unsuitable-for-non-calibrated-intervals
+  - requires-cartopy-for-exact-map-projections
+  - distorts-zeros-on-pure-log-scale
+
+libraries:
+  - matplotlib
+  - numpy
+  - scipy
+  - pandas
+  - cartopy
+  - xarray
+  - seaborn
+
+techniques:
+  - gaussian-kde
+  - hexbin
+  - pcolormesh
+  - contourf
+  - polar-projection
+  - gridspec
+  - constrained-layout
+  - diverging-norm
+  - log-norm
+  - bootstrap-ci
+  - ecdf-step
+  - vector-overlay
+
+recipe_statuses:
+  - pending
+  - implemented
+  - verified

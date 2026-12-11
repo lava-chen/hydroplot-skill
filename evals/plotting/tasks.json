@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "description": "Held-out end-to-end scientific plotting tasks for S00-S05 ablation and capability-aware retrieval control.",
+  "ablation_groups": [
+    {"id": "S00", "label": "No Skill"},
+    {"id": "S01", "label": "Core SKILL.md only"},
+    {"id": "S02", "label": "S01 + reference image retrieval"},
+    {"id": "S03", "label": "S02 + catalog breakdown & domain guides"},
+    {"id": "S04", "label": "S03 + executable recipes"},
+    {"id": "S05", "label": "S04 + full verification loop"}
+  ],
+  "retrieval_control_groups": [
+    {"id": "C_BM25", "label": "S05 with plain BM25 retrieval"},
+    {"id": "C_CAP", "label": "S05 with capability-aware retrieval"}
+  ],
+  "tasks": [
+    {
+      "id": "plot-task-01",
+      "title": "Three-product daily rainfall evaluation (paired stations)",
+      "difficulty": "standard",
+      "requires_composition": false,
+      "user_prompt": "Given paired daily gauge observations and three satellite precipitation products (with 5% NaNs and 60% dry days), produce a publication-grade evaluation figure comparing accuracy, bias, and dispersion, reporting wet-day threshold and exact KGE'09.",
+      "expected_capabilities": ["paired-data-validation", "metric-calculation", "kernel-density-estimation"],
+      "scientific_assertions": [
+        "Pairwise NaN removal applied identically across metrics",
+        "Consistent units (mm/day) and shared axis limits across panels",
+        "1:1 identity line present",
+        "KGE'09 variant explicitly labeled"
+      ]
+    },
+    {
+      "id": "plot-task-02",
+      "title": "Spatial bias diagnosis over alpine catchment",
+      "difficulty": "standard",
+      "requires_composition": false,
+      "user_prompt": "Plot spatial precipitation bias (Product - Reference) for two reanalysis datasets over a mid-latitude mountainous basin (30N-36N) using a CVD-safe zero-centered diverging palette and correct geographic aspect ratio.",
+      "expected_capabilities": ["spatial-gridded-rendering", "symmetric-diverging-scaling", "map-projection-handling"],
+      "scientific_assertions": [
+        "Strictly zero-centered diverging colormap (BrBG or RdBu_r, never jet/RdYlGn)",
+        "Latitude-corrected aspect ratio or Cartopy projection",
+        "Sign convention explicitly stated on colorbar"
+      ]
+    },
+    {
+      "id": "plot-task-03",
+      "title": "Negative-correlation model skill Taylor diagram + bias audit",
+      "difficulty": "hard",
+      "requires_composition": false,
+      "user_prompt": "Summarize six precipitation models (one of which has negative correlation R=-0.18 with observations and another has +35% mean bias) on a Taylor diagram without clipping or hiding bias.",
+      "expected_capabilities": ["taylor-statistics-computation", "polar-skill-rendering"],
+      "scientific_assertions": [
+        "Semicircle polar range (0-180 deg) used to avoid clipping R=-0.18",
+        "Centered RMSD contours follow Law of Cosines",
+        "Mean Bias explicitly annotated so bias blindness is mitigated"
+      ]
+    },
+    {
+      "id": "plot-task-04",
+      "title": "Zero-inflated rainfall tail comparison (unpaired climatology)",
+      "difficulty": "hard",
+      "requires_composition": false,
+      "user_prompt": "Compare the heavy-rainfall tail (P90, P95, P99) and dry-day frequency of two climate model historical runs against unpaired station climatology (70% zeros).",
+      "expected_capabilities": ["zero-precipitation-handling", "ecdf-and-quantile-calculation", "log-scale-tail-rendering"],
+      "scientific_assertions": [
+        "Does NOT use paired scatter plot (data are unpaired)",
+        "Dry-day fraction explicitly reported",
+        "No raw log(0) distortion"
+      ]
+    },
+    {
+      "id": "plot-task-05",
+      "title": "Composite diagnosis: spatial error + elevation-band boxplot",
+      "difficulty": "hard",
+      "requires_composition": true,
+      "user_prompt": "Create a two-part diagnostic figure combining (a-b) spatial precipitation bias maps for two products and (c) station-bias boxplots stratified across four elevation bands.",
+      "expected_capabilities": ["spatial-gridded-rendering", "symmetric-diverging-scaling", "grouped-distribution-comparison"],
+      "scientific_assertions": [
+        "Composes spatial-error and error-boxplot encodings cleanly",
+        "Consistent product naming and zero-reference semantics across panels",
+        "Zero text overlap and >=300 DPI output"
+      ]
+    }
+  ]
+}

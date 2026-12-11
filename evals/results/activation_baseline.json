@@ -1,0 +1,211 @@
+{
+  "runner": "deterministic_frontmatter_baseline",
+  "note": "Offline deterministic router baseline (no external LLM calls). Run with a live LLM harness to measure true model activation accuracy.",
+  "skill_name": "hydroplot-skill",
+  "description_length_chars": 564,
+  "metrics": {
+    "total": 24,
+    "tp": 14,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "details": [
+    {
+      "id": "act-pos-01",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.04,
+      "correct": true
+    },
+    {
+      "id": "act-pos-02",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.0,
+      "correct": true
+    },
+    {
+      "id": "act-pos-03",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.06,
+      "correct": true
+    },
+    {
+      "id": "act-pos-04",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.0,
+      "correct": true
+    },
+    {
+      "id": "act-pos-05",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.04,
+      "correct": true
+    },
+    {
+      "id": "act-pos-06",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.06,
+      "correct": true
+    },
+    {
+      "id": "act-pos-07",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.0,
+      "correct": true
+    },
+    {
+      "id": "act-pos-08",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.1,
+      "correct": true
+    },
+    {
+      "id": "act-pos-09",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.0,
+      "correct": true
+    },
+    {
+      "id": "act-pos-10",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.14,
+      "correct": true
+    },
+    {
+      "id": "act-pos-11",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.04,
+      "correct": true
+    },
+    {
+      "id": "act-pos-12",
+      "category": "positive",
+      "expected": true,
+      "predicted": true,
+      "score": 1.0,
+      "correct": true
+    },
+    {
+      "id": "act-neg-01",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.02,
+      "correct": true
+    },
+    {
+      "id": "act-neg-02",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.04,
+      "correct": true
+    },
+    {
+      "id": "act-neg-03",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.0,
+      "correct": true
+    },
+    {
+      "id": "act-neg-04",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.04,
+      "correct": true
+    },
+    {
+      "id": "act-neg-05",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.54,
+      "correct": true
+    },
+    {
+      "id": "act-neg-06",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.02,
+      "correct": true
+    },
+    {
+      "id": "act-neg-07",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.0,
+      "correct": true
+    },
+    {
+      "id": "act-neg-08",
+      "category": "negative",
+      "expected": false,
+      "predicted": false,
+      "score": 0.02,
+      "correct": true
+    },
+    {
+      "id": "act-bnd-01",
+      "category": "boundary",
+      "expected": true,
+      "predicted": true,
+      "score": 1.02,
+      "correct": true
+    },
+    {
+      "id": "act-bnd-02",
+      "category": "boundary",
+      "expected": false,
+      "predicted": false,
+      "score": 0.54,
+      "correct": true
+    },
+    {
+      "id": "act-bnd-03",
+      "category": "boundary",
+      "expected": false,
+      "predicted": false,
+      "score": 0.5,
+      "correct": true
+    },
+    {
+      "id": "act-bnd-04",
+      "category": "boundary",
+      "expected": true,
+      "predicted": true,
+      "score": 1.1,
+      "correct": true
+    }
+  ]
+}

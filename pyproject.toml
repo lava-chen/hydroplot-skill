@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hydroplot-skill"
+version = "0.1.0"
+description = "Lightweight, searchable, executable, verifiable Agent Skill for hydrology, meteorology, remote sensing, and geoscience scientific visualization."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# Zero mandatory runtime dependencies: core scripts (search, validate, add,
+# build_index, check_figure) run on Python standard library alone, and
+# automatically use PyYAML/Pillow/NumPy when present.
+dependencies = []
+
+[project.optional-dependencies]
+core = [
+    "PyYAML>=6.0",
+    "Pillow>=10.0",
+]
+plotting = [
+    "numpy>=1.24",
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+    "pandas>=2.0",
+]
+geo = [
+    "cartopy>=0.22",
+    "xarray>=2024.1",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,74 @@
+# HydroPlot Scientifically Validated Color Palettes
+# Prioritizes perceptual uniformity and color-vision deficiency (CVD) safety.
+
+version: "1.0"
+
+qualitative:
+  okabe_ito:
+    description: "Colorblind-safe qualitative palette (Okabe & Ito, 2008). Recommended for up to 7 products/models."
+    cvd_safe: true
+    colors:
+      blue: "#0072B2"
+      vermillion: "#D55E00"
+      bluish_green: "#009E73"
+      reddish_purple: "#CC79A7"
+      orange: "#E69F00"
+      sky_blue: "#56B4E9"
+      yellow: "#F0E442"
+      charcoal: "#333333"
+
+  tol_muted:
+    description: "Paul Tol's muted qualitative palette for 6-9 categorical series."
+    cvd_safe: true
+    colors:
+      indigo: "#332288"
+      cyan: "#88CCEE"
+      teal: "#44AA99"
+      green: "#117733"
+      olive: "#999933"
+      sand: "#DDCC77"
+      rose: "#CC6677"
+      wine: "#882255"
+      purple: "#AA4499"
+
+sequential:
+  precipitation_wet:
+    description: "White-to-deep-blue sequential ramp for precipitation depth/intensity (mm/day)."
+    matplotlib_cmap: "YlGnBu"
+    alternative_cmaps: ["Blues", "viridis", "cividis"]
+    zero_color: "#F7F7F7"
+    notes: "Use BoundaryNorm or discrete levels when precipitation spans orders of magnitude."
+
+  density:
+    description: "Perceptually uniform ramp for scatter point density."
+    matplotlib_cmap: "viridis"
+    alternative_cmaps: ["inferno", "magma", "cividis"]
+
+  elevation_dem:
+    description: "Muted topographic ramp avoiding rainbow/jet artifacts."
+    matplotlib_cmap: "terrain"
+    alternative_cmaps: ["gist_earth", "YlOrBr"]
+    notes: "Avoid rainbow/jet; clip ocean blues when plotting purely terrestrial basins."
+
+diverging:
+  precipitation_bias:
+    description: "Brown (dry/underestimation) to Blue-Green (wet/overestimation), centered strictly at 0."
+    matplotlib_cmap: "BrBG"
+    alternative_cmaps: ["RdBu", "PuOr"]
+    center_value: 0.0
+    notes: "Must use TwoSlopeNorm or symmetric vmin=-abs_max, vmax=+abs_max."
+
+  temperature_or_error:
+    description: "Blue (negative) to Red (positive) diverging ramp, centered strictly at 0."
+    matplotlib_cmap: "RdBu_r"
+    alternative_cmaps: ["coolwarm", "PiYG"]
+    center_value: 0.0
+    notes: "Never use red-green (RdYlGn) due to deuteranopia/protanopia accessibility."
+
+forbidden:
+  - name: "jet"
+    reason: "Non-monotonic luminance creates false spatial boundaries and fails CVD/grayscale."
+  - name: "rainbow"
+    reason: "Perceptually non-uniform; distorts quantitative gradients."
+  - name: "hsv"
+    reason: "Cyclic hue unsuitable for non-cyclic hydrological quantities."

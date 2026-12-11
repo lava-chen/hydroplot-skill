@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "description": "Skill activation benchmark covering positive scientific plotting tasks, negative unrelated tasks, and boundary cases.",
+  "cases": [
+    {"id": "act-pos-01", "expected_activate": true, "category": "positive", "prompt": "Compare IMERG, ERA5-Land, and CHIRPS daily precipitation against 80 rain gauges using a multi-panel density scatter plot with KGE and RMSE."},
+    {"id": "act-pos-02", "expected_activate": true, "category": "positive", "prompt": "请帮我画一张多源降水产品的空间偏差分布图，展示各产品相对站点插值场的干湿偏差。"},
+    {"id": "act-pos-03", "expected_activate": true, "category": "positive", "prompt": "Generate a Taylor diagram summarizing correlation, standard deviation, and centered RMSD of five hydrological models."},
+    {"id": "act-pos-04", "expected_activate": true, "category": "positive", "prompt": "绘制研究区流域高程（DEM）、水系和雨量站空间分布概况图，用于论文第二章。"},
+    {"id": "act-pos-05", "expected_activate": true, "category": "positive", "prompt": "Plot wet-day exceedance probability and a Q-Q plot comparing satellite rainfall tails (P95, P99) while accounting for zero-rain days."},
+    {"id": "act-pos-06", "expected_activate": true, "category": "positive", "prompt": "Visualize a 50-member ensemble streamflow forecast with 5th-95th and 25th-75th uncertainty bands and empirical coverage."},
+    {"id": "act-pos-07", "expected_activate": true, "category": "positive", "prompt": "帮我制作一次极端暴雨事件的时空演化多面板图，上面是累计雨量空间分布，下面是逐日/逐小时降雨过程线。"},
+    {"id": "act-pos-08", "expected_activate": true, "category": "positive", "prompt": "Create a multi-basin evaluation heatmap of KGE and CSI across six sub-catchments with statistical significance markers."},
+    {"id": "act-pos-09", "expected_activate": true, "category": "positive", "prompt": "画分组箱线图加小提琴图，对比不同海拔带各降水产品的站点偏差分布。"},
+    {"id": "act-pos-10", "expected_activate": true, "category": "positive", "prompt": "Diagnose why our gridded precipitation bias map looks misleading and fix the colormap and aspect ratio for publication."},
+    {"id": "act-pos-11", "expected_activate": true, "category": "positive", "prompt": "Plot an ablation study comparing KGE, RMSE, and CSI deltas when removing terrain features and radar fusion."},
+    {"id": "act-pos-12", "expected_activate": true, "category": "positive", "prompt": "绘制逐日降水时间序列和累积降水量双面板对比图，标出汛期范围。"},
+
+    {"id": "act-neg-01", "expected_activate": false, "category": "negative", "prompt": "Refactor this FastAPI authentication middleware to support JWT refresh tokens."},
+    {"id": "act-neg-02", "expected_activate": false, "category": "negative", "prompt": "Write a SQL query to find the top 10 customers by quarterly revenue in PostgreSQL."},
+    {"id": "act-neg-03", "expected_activate": false, "category": "negative", "prompt": "帮我把这段 React 组件从 class 语法重构成 hooks，并修复 TypeScript 类型报错。"},
+    {"id": "act-neg-04", "expected_activate": false, "category": "negative", "prompt": "Summarize the differences between Raft and Paxos consensus algorithms."},
+    {"id": "act-neg-05", "expected_activate": false, "category": "negative", "prompt": "Build a quarterly SaaS revenue funnel dashboard in HTML and Chart.js for our marketing slide deck."},
+    {"id": "act-neg-06", "expected_activate": false, "category": "negative", "prompt": "Optimize this PyTorch transformer attention kernel for CUDA memory bandwidth."},
+    {"id": "act-neg-07", "expected_activate": false, "category": "negative", "prompt": "帮我写一封回复期刊审稿人的礼貌英文邮件，说明我们将在两周内提交修改稿。"},
+    {"id": "act-neg-08", "expected_activate": false, "category": "negative", "prompt": "Parse a 2GB JSON log file and count HTTP 500 errors per endpoint."},
+
+    {"id": "act-bnd-01", "expected_activate": true, "category": "boundary", "prompt": "My matplotlib map of watershed rainfall has clipped labels and uses jet colormap; make it journal-ready."},
+    {"id": "act-bnd-02", "expected_activate": false, "category": "boundary", "prompt": "Explain the mathematical derivation of the Penman-Monteith evapotranspiration equation (text only, no figures)."},
+    {"id": "act-bnd-03", "expected_activate": false, "category": "boundary", "prompt": "Download ERA5 NetCDF files from CDS API using cdsapi Python script."},
+    {"id": "act-bnd-04", "expected_activate": true, "category": "boundary", "prompt": "Reproduce a geoscience remote-sensing validation figure with 1:1 line and density coloring from CSV data."}
+  ]
+}

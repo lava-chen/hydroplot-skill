@@ -1,0 +1,43 @@
+name: HydroPlot Skill CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  core-stdlib-check:
+    name: Core Stdlib Validation & Retrieval Eval
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate catalog, taxonomy, paths, and SKILL.md (zero external deps)
+        run: python scripts/validate.py
+      - name: Verify deterministic INDEX.md is up to date
+        run: python scripts/build_index.py --check
+      - name: Run stdlib unit tests
+        run: python -m unittest discover -s tests -p "test_core.py" -v
+      - name: Run retrieval ablation benchmark
+        run: python evals/runners/run_retrieval_eval.py
+
+  plotting-recipes-check:
+    name: Recipe Scientific Invariants & Figure Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install optional plotting & test dependencies
+        run: pip install -e ".[core,plotting,dev]"
+      - name: Run full pytest suite
+        run: pytest -v
+      - name: Verify all preview figures pass automated technical checks
+        run: |
+          for fig in references/recipes/*/preview.png; do
+            python scripts/check_figure.py "$fig"
+          done
