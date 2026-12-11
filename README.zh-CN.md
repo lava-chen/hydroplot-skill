@@ -12,7 +12,7 @@
 
 ## 真实闭环图表展示（本地实际运行验证）
 
-仓库内置 12 个已实际执行并验证的科研图表知识单元，以及完整端到端示例 [`examples/multi_product_precip_evaluation/`](examples/multi_product_precip_evaluation/)：自动执行能力感知检索，组合 `density-scatter-001` 与 `taylor-diagram-001` 处理含缺失值（NaN）和零降水的配对观测数据，输出 300 DPI 出版级图表并运行 `scripts/check_figure.py` 验证。
+仓库内置 **15 个已实际执行并验证的科研图表知识单元**（12 个 MIT 自主合成水文基准模板 + 3 个 *Earth System Science Data* CC BY 4.0 真实论文参考图与参数化复现），以及完整端到端示例 [`examples/multi_product_precip_evaluation/`](examples/multi_product_precip_evaluation/)：自动执行能力感知检索，组合 `density-scatter-001` 与 `taylor-diagram-001` 处理含缺失值（NaN）和零降水的配对观测数据，输出 300 DPI 出版级图表并运行 `scripts/check_figure.py` 验证。
 
 | 多源降水密度散点图 (`density-scatter-001`) | 归一化泰勒图 (`taylor-diagram-001`) |
 |---|---|
@@ -22,7 +22,7 @@
 |---|---|
 | ![极端降水图](references/recipes/extreme-precip-001/preview.png) | ![流域站点图](references/recipes/basin-stations-001/preview.png) |
 
-完整 12 个知识单元与 9 份专业领域指南见 [`references/INDEX.md`](references/INDEX.md)。
+完整 15 个知识单元与 9 份专业领域指南见 [`references/INDEX.md`](references/INDEX.md)。
 
 ---
 
@@ -45,7 +45,7 @@
 不绑定特定 Harness，克隆或软链接到任意支持 Agent Skills 规范的目录即可：
 
 ```bash
-git clone https://github.com/<your-org>/hydroplot-skill.git
+git clone https://github.com/lava-chen/hydroplot-skill.git
 ln -s /path/to/hydroplot-skill ~/.agents/skills/hydroplot-skill
 ```
 
@@ -75,15 +75,15 @@ python3 scripts/check_figure.py references/recipes/density-scatter-001/preview.p
 
 ## 实测检索评测结果
 
-通过 `python3 evals/runners/run_retrieval_eval.py` 在留出测试集（`evals/retrieval/test_queries.json`，`K=3`）上的真实消融结果：
+通过 `python3 evals/runners/run_retrieval_eval.py` 在 15 单元知识库留出测试集（`evals/retrieval/test_queries.json`，`K=3`）上的真实消融结果：
 
 | 检索模式 | Recall@3 | Precision@3 | MRR@3 | nDCG@3 | Top-1 能力覆盖 | 不兼容候选率 | 无关查询拒答 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `keyword` | 0.742 | 0.500 | 0.849 | 0.784 | 0.900 | 0.061 | 1.000 |
-| `bm25` | 0.788 | 0.561 | 0.939 | 0.839 | 0.909 | 0.030 | 1.000 |
-| `bm25_struct` | 0.833 | 0.545 | 1.000 | 0.921 | 1.000 | 0.000 | 1.000 |
-| `bm25_struct_syn` | 0.879 | 0.561 | 0.955 | 0.916 | 0.909 | 0.091 | 1.000 |
-| `capability_aware` | **0.909** | **0.591** | **1.000** | **0.962** | **1.000** | 0.061 | **1.000** |
+| `keyword` | 0.621 | 0.424 | 0.818 | 0.731 | 0.900 | 0.030 | 1.000 |
+| `bm25` | 0.697 | 0.530 | 0.849 | 0.768 | 0.909 | 0.000 | 1.000 |
+| `bm25_struct` | 0.773 | 0.455 | 0.909 | 0.848 | 1.000 | 0.000 | 1.000 |
+| `bm25_struct_syn` | 0.727 | 0.455 | 0.909 | 0.819 | 1.000 | 0.091 | 1.000 |
+| `capability_aware` | **0.803** | **0.485** | **0.955** | **0.886** | **1.000** | 0.030 | **1.000** |
 
 原始数据见 [`evals/results/retrieval_benchmark.json`](evals/results/retrieval_benchmark.json) 与 [`evals/results/retrieval_summary.md`](evals/results/retrieval_summary.md)。
 

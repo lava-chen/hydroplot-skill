@@ -12,7 +12,7 @@ Rather than a plotting wrapper library or a static gallery of prompts, HydroPlot
 
 ## Real Closed-Loop Output (Verified Locally)
 
-The repository ships with 12 verified scientific plotting knowledge units and a complete end-to-end example ([`examples/multi_product_precip_evaluation/`](examples/multi_product_precip_evaluation/)) that runs capability-aware retrieval, composes `density-scatter-001` and `taylor-diagram-001` on paired gauge/satellite data with missing values, exports 300 DPI figures, and verifies them with `scripts/check_figure.py`.
+The repository ships with **15 verified scientific plotting knowledge units** (12 synthetic hydrological reference patterns + 3 CC BY 4.0 *Earth System Science Data* literature figures with original crops and parameterized reproductions) and a complete end-to-end example ([`examples/multi_product_precip_evaluation/`](examples/multi_product_precip_evaluation/)) that runs capability-aware retrieval, composes `density-scatter-001` and `taylor-diagram-001` on paired gauge/satellite data with missing values, exports 300 DPI figures, and verifies them with `scripts/check_figure.py`.
 
 | Multi-Product Density Scatter (`density-scatter-001`) | Normalized Taylor Diagram (`taylor-diagram-001`) |
 |---|---|
@@ -22,7 +22,7 @@ The repository ships with 12 verified scientific plotting knowledge units and a 
 |---|---|
 | ![Extreme Precipitation](references/recipes/extreme-precip-001/preview.png) | ![Basin Stations](references/recipes/basin-stations-001/preview.png) |
 
-See all 12 catalog entries and 9 domain guides in [`references/INDEX.md`](references/INDEX.md).
+See all 15 catalog entries and 9 domain guides in [`references/INDEX.md`](references/INDEX.md).
 
 ---
 
@@ -45,7 +45,7 @@ Grounded in the [Agent Skills specification](https://agentskills.io), **SkillsBe
 Clone or symlink this repository into your agent's skills directory (compatible with any Agent Skills–compliant harness):
 
 ```bash
-git clone https://github.com/<your-org>/hydroplot-skill.git
+git clone https://github.com/lava-chen/hydroplot-skill.git
 # Example: place or symlink into your agent's skills/ directory
 ln -s /path/to/hydroplot-skill ~/.agents/skills/hydroplot-skill
 ```
@@ -82,15 +82,15 @@ pip install -e ".[core,plotting]"
 
 ## Measured Retrieval Evaluation Results
 
-Run deterministically via `python3 evals/runners/run_retrieval_eval.py` against the 12-unit catalog on the held-out test split (`evals/retrieval/test_queries.json`, `K=3`):
+Run deterministically via `python3 evals/runners/run_retrieval_eval.py` against the 15-unit catalog on the held-out test split (`evals/retrieval/test_queries.json`, `K=3`):
 
 | Mode | Recall@3 | Precision@3 | MRR@3 | nDCG@3 | Top-1 Cap Cov | Incompat Rate | Empty Abstain |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `keyword` | 0.742 | 0.500 | 0.849 | 0.784 | 0.900 | 0.061 | 1.000 |
-| `bm25` | 0.788 | 0.561 | 0.939 | 0.839 | 0.909 | 0.030 | 1.000 |
-| `bm25_struct` | 0.833 | 0.545 | 1.000 | 0.921 | 1.000 | 0.000 | 1.000 |
-| `bm25_struct_syn` | 0.879 | 0.561 | 0.955 | 0.916 | 0.909 | 0.091 | 1.000 |
-| `capability_aware` | **0.909** | **0.591** | **1.000** | **0.962** | **1.000** | 0.061 | **1.000** |
+| `keyword` | 0.621 | 0.424 | 0.818 | 0.731 | 0.900 | 0.030 | 1.000 |
+| `bm25` | 0.697 | 0.530 | 0.849 | 0.768 | 0.909 | 0.000 | 1.000 |
+| `bm25_struct` | 0.773 | 0.455 | 0.909 | 0.848 | 1.000 | 0.000 | 1.000 |
+| `bm25_struct_syn` | 0.727 | 0.455 | 0.909 | 0.819 | 1.000 | 0.091 | 1.000 |
+| `capability_aware` | **0.803** | **0.485** | **0.955** | **0.886** | **1.000** | 0.030 | **1.000** |
 
 Raw outputs are stored in [`evals/results/retrieval_benchmark.json`](evals/results/retrieval_benchmark.json) and [`evals/results/retrieval_summary.md`](evals/results/retrieval_summary.md).
 
