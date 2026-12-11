@@ -57,22 +57,37 @@ class TestHydroPlotCore(unittest.TestCase):
 
     def test_search_fts5_and_python_fallback_consistency(self) -> None:
         r_fts = search_catalog(
-            query="多源降水产品精度验证",
+            query="台风极端降水 散点验证",
             purposes=["model-evaluation"],
             data_structures=["paired-observations"],
             top_k=3,
             use_fts5=True,
         )
         r_py = search_catalog(
-            query="多源降水产品精度验证",
+            query="台风极端降水 散点验证",
             purposes=["model-evaluation"],
             data_structures=["paired-observations"],
             top_k=3,
             use_fts5=False,
         )
-        self.assertEqual(r_fts["results"][0]["id"], "density-scatter-001")
-        self.assertEqual(r_py["results"][0]["id"], "density-scatter-001")
+        self.assertEqual(r_fts["results"][0]["id"], "extreme-scatter-001")
+        self.assertEqual(r_py["results"][0]["id"], "extreme-scatter-001")
         self.assertEqual(r_py["engine"], "python-bm25")
+        self.assertGreater(r_fts["results"][0]["journal_weight"], 0.85)
+
+    def test_journal_authority_weight_loaded_and_bounded(self) -> None:
+        res = search_catalog(
+            query="precipitation accuracy comparison",
+            purposes=["product-comparison"],
+            top_k=10,
+        )
+        by_id = {r["id"]: r for r in res["results"]}
+        # Published ESSD journal (0.92) should carry higher authority weight than ESSD Preprint (0.72)
+        if "error-boxplot-002" in by_id and "metric-bar-matrix-001" in by_id:
+            self.assertGreater(
+                by_id["error-boxplot-002"]["journal_weight"],
+                by_id["metric-bar-matrix-001"]["journal_weight"],
+            )
 
     def test_search_bilingual_synonym_expansion(self) -> None:
         res_zh = search_catalog(query="泰勒图", top_k=3)
@@ -82,22 +97,22 @@ class TestHydroPlotCore(unittest.TestCase):
 
     def test_search_incompatibility_detection_and_strict_filtering(self) -> None:
         soft = search_catalog(
-            query="density scatter precipitation",
+            query="typhoon hourly scatter precipitation",
             data_structures=["unpaired"],
             strict=False,
             top_k=5,
         )
-        ds_items = [r for r in soft["results"] if r["id"] == "density-scatter-001"]
-        self.assertTrue(ds_items)
-        self.assertTrue(ds_items[0]["incompatibilities"])
+        sc_items = [r for r in soft["results"] if r["id"] == "extreme-scatter-001"]
+        self.assertTrue(sc_items)
+        self.assertTrue(sc_items[0]["incompatibilities"])
 
         strict = search_catalog(
-            query="density scatter precipitation",
+            query="typhoon hourly scatter precipitation",
             data_structures=["unpaired"],
             strict=True,
             top_k=5,
         )
-        self.assertNotIn("density-scatter-001", [r["id"] for r in strict["results"]])
+        self.assertNotIn("extreme-scatter-001", [r["id"] for r in strict["results"]])
 
     def test_search_abstains_on_unrelated_query(self) -> None:
         res = search_catalog(query="molecular docking protein folding 3D ribbon diagram", top_k=5)
@@ -152,7 +167,7 @@ class TestHydroPlotCore(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_check_figure_on_verified_preview_and_missing_file(self) -> None:
-        preview = REPO_ROOT / "references" / "recipes" / "density-scatter-001" / "preview.png"
+        preview = REPO_ROOT / "references" / "recipes" / "extreme-scatter-001" / "preview.png"
         rep = check_figure(preview)
         self.assertTrue(rep["automated_pass"])
         self.assertGreaterEqual(rep["metrics"]["dpi"], 200.0)

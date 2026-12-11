@@ -62,17 +62,17 @@ keywords:
   - rain gauge network
 
 source:
-  title: "HydroPlot Reference Pattern: Catchment Elevation & Gauge Network Map"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
-  year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-011"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  title: "TPHiPr: a long-term (1979–2020) high-accuracy precipitation dataset (1/30°, daily) for the Third Pole region based on high-resolution atmospheric modeling and dense observations"
+  authors: "Y. Jiang et al."
+  journal: "Earth System Science Data"
+  year: 2023
+  doi: "10.5194/essd-15-621-2023"
+  url: "https://doi.org/10.5194/essd-15-621-2023"
+  figure_number: "Figure 1"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/basin-stations-001/preview.png
+image: images/basin-stations-001.png
 recipe: recipes/basin-stations-001/plot.py
 
 recipe_status: verified
@@ -105,3 +105,5 @@ Hydrological precipitation errors strongly depend on elevation, orographic barri
 
 ## 8. Alternatives & Trade-offs
 - Pair with `error-boxplot-001` stratified by elevation band when analyzing terrain-dependent precipitation bias.
+
+> **Original Figure Audit (Jiang et al., 2023, ESSD, Fig. 1)**: 2x2 study-area overview combining (a) DEM topography (`2000–7000 m`) with major mountain labels, (b) rain-gauge spatial distribution colored by discrete temporal record length (`<1` to `>=10 yr`), (c) independent validation gauge subset, and (d) annual gauge count time series (`1980–2020`, `0–8000`).

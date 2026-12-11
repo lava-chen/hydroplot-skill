@@ -29,23 +29,26 @@ if str(SCRIPT_DIR) not in sys.path:
 from _common import (
     CACHE_DIR,
     CATALOG_DIR,
+    JOURNAL_WEIGHTS_PATH,
     REPO_ROOT,
     SYNONYMS_PATH,
     TAXONOMY_PATH,
     compute_catalog_fingerprint,
     ensure_list,
     load_all_catalog_entries,
+    load_journal_weights,
     load_synonyms,
     tokenize,
 )
 
 DEFAULT_WEIGHTS: dict[str, float] = {
-    "text_bm25": 0.30,
-    "purpose_match": 0.20,
+    "text_bm25": 0.28,
+    "purpose_match": 0.22,
     "data_compatibility": 0.18,
     "capability_coverage": 0.17,
-    "type_layout_match": 0.10,
-    "recipe_reusability": 0.05,
+    "type_layout_match": 0.08,
+    "journal_authority": 0.04,
+    "recipe_reusability": 0.03,
     "incompatibility_penalty": 0.35,
 }
 
@@ -404,6 +407,7 @@ def search_catalog(
         use_fts5=use_fts5,
     )
     synonym_groups = load_synonyms(synonyms_path)
+    default_journal_w, journal_w_map = load_journal_weights(JOURNAL_WEIGHTS_PATH)
     base_tokens, expanded_tokens, matched_phrases = expand_query_with_synonyms(
         query, synonym_groups
     )
@@ -519,10 +523,13 @@ def search_catalog(
             type_layout_hits / type_layout_denom if type_layout_denom > 0 else 0.0
         )
 
-        # Reusability bonus (small, only applied if item is actually relevant)
+        # Reusability & journal authority quality factors (bounded and relevance-gated)
         reusability_raw = {"verified": 1.0, "implemented": 0.6, "pending": 0.2}.get(
             e_status, 0.2
         )
+        source_dict = entry.get("source") if isinstance(entry.get("source"), dict) else {}
+        journal_name = str(source_dict.get("journal") or "").strip()
+        journal_w = journal_w_map.get(journal_name.lower(), default_journal_w)
 
         # Compute final score according to mode
         if mode in ("keyword", "bm25"):
@@ -567,12 +574,14 @@ def search_catalog(
 
             base_relevance = (weighted_sum / active_weight) if active_weight > 0 else 0.0
 
-            # Never let a verified recipe outrank a more relevant one:
-            # reusability only scales mildly with base_relevance.
+            # Never let a flagship journal or verified recipe outrank a more relevant/compatible chart:
+            # quality priors (journal authority + recipe reusability) only modulate base_relevance.
+            quality_share = w["recipe_reusability"] + w["journal_authority"]
             if base_relevance > 0.0:
                 final_score = (
-                    base_relevance * (1.0 - w["recipe_reusability"])
+                    base_relevance * (1.0 - quality_share)
                     + base_relevance * reusability_raw * w["recipe_reusability"]
+                    + base_relevance * journal_w * w["journal_authority"]
                 )
             else:
                 final_score = 0.0
@@ -607,6 +616,8 @@ def search_catalog(
             match_reasons.append(f"layout={sorted(set(layouts) & e_layouts)}")
         if cap_matched:
             match_reasons.append(f"capabilities={cap_matched}")
+        if journal_name:
+            match_reasons.append(f"journal={journal_name} (w={journal_w:.2f})")
 
         results.append(
             {
@@ -614,6 +625,8 @@ def search_catalog(
                 "title": entry.get("title", ""),
                 "title_zh": entry.get("title_zh", ""),
                 "score": round(final_score, 4),
+                "journal": journal_name,
+                "journal_weight": round(journal_w, 3),
                 "match_reasons": match_reasons,
                 "capability_coverage": {
                     "requested": capabilities,

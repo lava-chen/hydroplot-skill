@@ -62,12 +62,19 @@ def main() -> None:
         "Fused-Product": np.clip(obs * 0.98 + rng.normal(0.0, 1.8, n), 0.0, None),
     }
 
-    # Step 3: Compose density-scatter-001 + taylor-diagram-001
-    ds_mod = _load_module(REPO_ROOT / "references/recipes/density-scatter-001/plot.py", "ds_plot")
+    # Step 3: Compose extreme-scatter-001 (Ma et al., 2020 ESSD) + taylor-diagram-001 (Lyu et al., 2026 ESSD Preprint)
+    sc_mod = _load_module(REPO_ROOT / "references/recipes/extreme-scatter-001/plot.py", "sc_plot")
     td_mod = _load_module(REPO_ROOT / "references/recipes/taylor-diagram-001/plot.py", "td_plot")
 
-    fig1, _, ds_metrics = ds_mod.plot_multi_product_density_scatter(obs, products, units="mm/day")
-    fig1_path = OUT_DIR / "fig1_density_scatter.png"
+    fig1, _, sc_metrics = sc_mod.plot_extreme_storm_scatter(
+        obs,
+        {k: products[k] for k in ["IMERG-Final", "ERA5-Land", "Fused-Product"]},
+        event_label="Benchmark Evaluation",
+        axis_limit=40.0,
+        tick_step=10.0,
+        units="mm/day",
+    )
+    fig1_path = OUT_DIR / "fig1_scatter_validation.png"
     fig1.savefig(fig1_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig1)
 
@@ -82,8 +89,8 @@ def main() -> None:
     rep1 = check_figure(fig1_path)
     rep2 = check_figure(fig2_path)
     summary = {
-        "cited_catalog_ids": ["density-scatter-001", "taylor-diagram-001"],
-        "density_scatter_metrics": ds_metrics,
+        "cited_catalog_ids": ["extreme-scatter-001", "taylor-diagram-001"],
+        "scatter_metrics": sc_metrics,
         "taylor_metrics": td_metrics,
         "automated_checks": {
             fig1_path.name: rep1["automated_pass"],

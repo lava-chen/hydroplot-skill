@@ -62,17 +62,17 @@ keywords:
   - BrBG
 
 source:
-  title: "HydroPlot Reference Pattern: Spatial Precipitation Error Distribution"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
-  year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-003"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  title: "TPHiPr: a long-term (1979–2020) high-accuracy precipitation dataset (1/30°, daily) for the Third Pole region based on high-resolution atmospheric modeling and dense observations"
+  authors: "Y. Jiang et al."
+  journal: "Earth System Science Data"
+  year: 2023
+  doi: "10.5194/essd-15-621-2023"
+  url: "https://doi.org/10.5194/essd-15-621-2023"
+  figure_number: "Figure 6"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/spatial-error-001/preview.png
+image: images/spatial-error-001.png
 recipe: recipes/spatial-error-001/plot.py
 
 recipe_status: verified
@@ -105,3 +105,5 @@ Human vision struggles to detect small signed differences between two side-by-si
 
 ## 8. Alternatives & Trade-offs
 - Pair with `spatial-comparison-001` (raw climatology) and `error-boxplot-001` (distribution by elevation/climate zone).
+
+> **Original Figure Audit (Jiang et al., 2023, ESSD, Fig. 6)**: Combines (a–e) annual precipitation climatology (`200–1800 mm`) with (f–i) relative difference maps (`(Product - TPHiPr) / TPHiPr`) using a strictly zero-centered diverging colorbar (`-80%` to `+80%`, ticks `-80, -40, 0, 40, 80`) over the Third Pole (`65°E–105°E`, `26°N–41°N`).

@@ -67,17 +67,17 @@ keywords:
   - Rx1day
 
 source:
-  title: "HydroPlot Reference Pattern: Extreme Precipitation Event Multi-Panel Composite"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
-  year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-010"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  title: "A new daily gridded precipitation dataset for the Chinese mainland based on gauge observations"
+  authors: "J. Han, C. Miao et al."
+  journal: "Earth System Science Data"
+  year: 2023
+  doi: "10.5194/essd-15-3147-2023"
+  url: "https://doi.org/10.5194/essd-15-3147-2023"
+  figure_number: "Figure 12"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/extreme-precip-001/preview.png
+image: images/extreme-precip-001.png
 recipe: recipes/extreme-precip-001/plot.py
 
 recipe_status: verified
@@ -109,3 +109,5 @@ Extreme rainfall errors frequently decouple in space and time (e.g., correct sto
 
 ## 8. Alternatives & Trade-offs
 - Use `precip-cdf-quantile-001` to evaluate upper-tail statistics across many years rather than a single storm case study.
+
+> **Original Figure Audit (Han et al., 2023, ESSD, Fig. 12)**: 2x2 spatial comparison of mean annual maximum 1-day precipitation (`Rx1day`, 2008–2015) across CGDPA, CN05.1, CMA V2.0, and CHM_PRE with a shared vertical colorbar (`0` to `100 mm/day`, step `10`) and consistent `80°E–120°E`, `20°N–40°N` coordinates.

@@ -1,0 +1,51 @@
+# HydroPlot Journal Authority Weights (Configurable & Transparent)
+# Used by scripts/search.py as a bounded tie-breaking / quality multiplier
+# ONLY when a candidate already matches the user's task & capabilities.
+# Never overrides data compatibility or capability relevance.
+
+version: "1.0"
+default_weight: 0.60
+
+tiers:
+  tier_1_flagship:
+    weight: 1.00
+    journals:
+      - "Nature"
+      - "Science"
+      - "Nature Climate Change"
+      - "Nature Geoscience"
+      - "Nature Water"
+      - "Nature Communications"
+      - "Reviews of Geophysics"
+
+  tier_1_domain:
+    weight: 0.92
+    journals:
+      - "Earth System Science Data"
+      - "Hydrology and Earth System Sciences"
+      - "Water Resources Research"
+      - "Remote Sensing of Environment"
+      - "Bulletin of the American Meteorological Society"
+      - "Journal of Hydrology"
+      - "Journal of Geophysical Research: Atmospheres"
+      - "Journal of Geophysical Research: Machine Learning and Computation"
+      - "Geoscientific Model Development"
+      - "Scientific Data"
+      - "IEEE Transactions on Geoscience and Remote Sensing"
+      - "Journal of Hydrometeorology"
+
+  tier_2_domain:
+    weight: 0.80
+    journals:
+      - "Advances in Climate Change Research"
+      - "Atmospheric Research"
+      - "Remote Sensing"
+      - "Journal of Climate"
+      - "Hydrological Processes"
+
+  preprint:
+    weight: 0.72
+    journals:
+      - "Earth System Science Data (Preprint)"
+      - "Hydrology and Earth System Sciences (Preprint)"
+      - "arXiv"

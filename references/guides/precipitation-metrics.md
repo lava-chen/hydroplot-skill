@@ -22,3 +22,8 @@ Define a **rain/no-rain threshold** explicitly (typically `0.1 mm/day` or `1.0 m
 - Always report sample size $N$ after pairwise NaN removal.
 - Distinguish **all-day** vs. **wet-day-only** ($O \ge \tau$) statistics; zero-inflated daily rainfall dramatically inflates CC and depresses RMSE.
 - Never compare metrics computed at different spatial or temporal aggregations without noting scale mismatch (point-to-pixel representativeness error).
+## Authoritative References & Verified Examples
+- **Gupta, H. V., Kling, H., Yilmaz, K. K., & Martinez, G. F. (2009)**. Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. *Journal of Hydrology*, 377(1–2), 80–91. `https://doi.org/10.1016/j.jhydrol.2009.08.003`
+- **Kling, H., Fuchs, M., & Paulin, M. (2012)**. Runoff conditions in the upper Danube basin under an ensemble of climate change scenarios. *Journal of Hydrology*, 424–425, 264–277. `https://doi.org/10.1016/j.jhydrol.2012.01.011` (introduces modified KGE'12 using CV ratio $\gamma$).
+- **Nash, J. E., & Sutcliffe, J. V. (1970)**. River flow forecasting through conceptual models part I. *Journal of Hydrology*, 10(3), 282–290.
+- **Verified Catalog Examples**: `error-boxplot-002` (Hu et al., 2025, *ESSD*, Fig. 6: MAE/KGE/RSD), `metric-bar-matrix-001` (Lyu et al., 2026, *ESSD Preprint*, Fig. 5: CC/RB/RMSE + POD/FAR/CSI), `extreme-scatter-001` (Ma et al., 2020, *ESSD*, Fig. 12).

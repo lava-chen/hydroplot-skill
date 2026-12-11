@@ -59,17 +59,17 @@ keywords:
   - climatology map
 
 source:
-  title: "HydroPlot Reference Pattern: Multi-source Spatial Precipitation Comparison"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
-  year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-002"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  title: "An upgraded high-precision gridded precipitation dataset for the Chinese mainland considering spatial autocorrelation and covariates"
+  authors: "J. Hu et al."
+  journal: "Earth System Science Data"
+  year: 2025
+  doi: "10.5194/essd-17-3987-2025"
+  url: "https://doi.org/10.5194/essd-17-3987-2025"
+  figure_number: "Figure 4"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/spatial-comparison-001/preview.png
+image: images/spatial-comparison-001.png
 recipe: recipes/spatial-comparison-001/plot.py
 
 recipe_status: verified
@@ -103,3 +103,5 @@ Small-multiples gridded maps sharing one common sequential color scale allow imm
 
 ## 8. Alternatives & Trade-offs
 - Use `spatial-error-001` when the primary goal is diagnosing spatial overestimation/underestimation relative to a reference.
+
+> **Original Figure Audit (Hu et al., 2025, ESSD, Fig. 4)**: 3x2 multi-panel annual precipitation map (2001–2020) comparing CHM_PRE V2, CHM_PRE V1, GSMaP, IMERG, PERSIANN-CDR, and GLDAS over China with a shared horizontal sequential blue colorbar (`0` to `2000 mm`, step `400`, `extend='max'`), `10°` lat/lon dashed graticules, and South China Sea inset boxes.

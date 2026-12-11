@@ -12,3 +12,7 @@
    - 1.5-column figure: `~5.5 in` (140 mm).
    - Double-column figure: `~7.0–7.5 in` (180–190 mm).
    - Avoid shrinking a 14-inch figure down to 7 inches in a paper, which makes 8 pt fonts unreadable (effectively 4 pt).
+## Authoritative References & Verified Examples
+- **Rougier, N. P., Droettboom, M., & Bourne, P. E. (2014)**. Ten Simple Rules for Better Figures. *PLOS Computational Biology*, 10(9), e1003833. `https://doi.org/10.1371/journal.pcbi.1003833`
+- **AGU & EGU Manuscript Preparation Guidelines**: Single-column width ~83–89 mm (~3.5 in), double-column width ~170–190 mm (~7.0–7.5 in), minimum final print text size 7–8 pt.
+- **Verified Catalog Examples**: `error-boxplot-002` (Hu et al., 2025, *ESSD*, Fig. 6), `spatial-metric-matrix-001` (Zhang et al., 2026, *ESSD Preprint*, Fig. 5).

@@ -63,17 +63,17 @@ keywords:
   - Q-Q plot
 
 source:
-  title: "HydroPlot Reference Pattern: Zero-Aware Precipitation Exceedance & Q-Q Plot"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
+  title: "A multidimensional daily precipitation dataset (1998-2024) over the Third Pole with uncertainty estimates and precipitation phase information"
+  authors: "Lyu et al."
+  journal: "Earth System Science Data (Preprint)"
   year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-012"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  doi: "10.5194/essd-2026-377"
+  url: "https://doi.org/10.5194/essd-2026-377"
+  figure_number: "Figure 6"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/precip-cdf-quantile-001/preview.png
+image: images/precip-cdf-quantile-001.png
 recipe: recipes/precip-cdf-quantile-001/plot.py
 
 recipe_status: verified
@@ -105,3 +105,5 @@ Daily precipitation is zero-inflated and heavy-tailed. Naive histograms hide ext
 
 ## 8. Alternatives & Trade-offs
 - Use `density-scatter-001` when evaluating exact day-to-day temporal pairing rather than marginal distribution agreement.
+
+> **Original Figure Audit (Lyu et al., 2026, ESSD Preprint, Fig. 6)**: 3x1 vertical composite pairing (a) intensity-binned occurrence PDF (`0–25%`), (b) frequency bias (`-5%` to `+5%`) before vs. after climatological calibration relative to gauge baseline, and (c) empirical CDF (`0–100%`) across `0–50 mm/day`.

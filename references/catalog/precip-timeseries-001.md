@@ -59,17 +59,17 @@ keywords:
   - wet season
 
 source:
-  title: "HydroPlot Reference Pattern: Multi-product Precipitation Time Series"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
-  year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-005"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  title: "An upgraded high-precision gridded precipitation dataset for the Chinese mainland considering spatial autocorrelation and covariates"
+  authors: "J. Hu et al."
+  journal: "Earth System Science Data"
+  year: 2025
+  doi: "10.5194/essd-17-3987-2025"
+  url: "https://doi.org/10.5194/essd-17-3987-2025"
+  figure_number: "Figure 5"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/precip-timeseries-001/preview.png
+image: images/precip-timeseries-001.png
 recipe: recipes/precip-timeseries-001/plot.py
 
 recipe_status: verified
@@ -101,3 +101,5 @@ Daily precipitation is spiky and zero-inflated; plotting multiple dense lines on
 
 ## 8. Alternatives & Trade-offs
 - Use `uncertainty-band-001` when displaying an ensemble of >5 members rather than individual named products.
+
+> **Original Figure Audit (Hu et al., 2025, ESSD, Fig. 5)**: 1x2 layout pairing (a) 2001–2020 monthly precipitation time series (`0–175 mm`) with (b) multi-year mean monthly seasonal cycle (`Jan–Dec`, `0–120 mm`) with shaded interannual spread and a single unified 6-product legend centered above both panels.

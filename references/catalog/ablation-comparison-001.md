@@ -56,17 +56,17 @@ keywords:
   - baseline comparison
 
 source:
-  title: "HydroPlot Reference Pattern: Multi-Metric Ablation Study Comparison"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
+  title: "SUPER v2: A 3-Hourly Global Precipitation Dataset Optimized for Sparse Data Challenges"
+  authors: "Zhang et al."
+  journal: "Earth System Science Data (Preprint)"
   year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-008"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  doi: "10.5194/essd-2025-792"
+  url: "https://doi.org/10.5194/essd-2025-792"
+  figure_number: "Figure 3"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/ablation-comparison-001/preview.png
+image: images/ablation-comparison-001.png
 recipe: recipes/ablation-comparison-001/plot.py
 
 recipe_status: verified
@@ -99,3 +99,5 @@ Raw bar charts starting at zero often compress small but scientifically meaningf
 
 ## 8. Alternatives & Trade-offs
 - Use `metric-heatmap-001` when comparing a 2D grid of model configurations rather than 1D ablations against one baseline.
+
+> **Original Figure Audit (Zhang et al., 2026, ESSD Preprint, Fig. 3)**: 1x3 ablation/sensitivity analysis combining (a) dual-axis CC (red) & RMSE (blue) vs. number of merged input sources (3–6) with combination error bars, (b) `R95p Bias (mm d^-1)` across input counts, and (c) 4th-source substitution ablation (`CMORPH` vs. `PERSIANN` vs. `CHIRPS`).

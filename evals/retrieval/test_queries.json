@@ -9,7 +9,7 @@
       "purposes": ["model-evaluation", "product-comparison"],
       "data_structures": ["paired-observations"],
       "capabilities": ["paired-data-validation", "metric-calculation"],
-      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 2, "precip-timeseries-001": 1}
+      "relevant": {"extreme-scatter-001": 2, "taylor-diagram-001": 2, "precip-timeseries-001": 1}
     },
     {
       "id": "test-02",
@@ -18,7 +18,7 @@
       "purposes": ["model-evaluation", "product-comparison"],
       "data_structures": ["paired-observations"],
       "capabilities": ["paired-data-validation", "metric-calculation"],
-      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 2, "precip-timeseries-001": 1}
+      "relevant": {"extreme-scatter-001": 2, "taylor-diagram-001": 2, "precip-timeseries-001": 1}
     },
     {
       "id": "test-03",
@@ -63,16 +63,16 @@
       "purposes": ["ablation-study"],
       "data_structures": ["categorical-grouped"],
       "capabilities": ["delta-effect-calculation", "baseline-comparison"],
-      "relevant": {"ablation-comparison-001": 2, "metric-heatmap-001": 1}
+      "relevant": {"ablation-comparison-001": 2, "metric-bar-matrix-001": 1}
     },
     {
       "id": "test-08",
       "category": "multi_metric_matrix",
-      "query": "multi-basin KGE NSE evaluation matrix with significance",
-      "purposes": ["multi-metric-summary"],
+      "query": "multi-metric CC RMSE POD FAR CSI evaluation bar comparison",
+      "purposes": ["multi-metric-summary", "model-evaluation"],
       "data_structures": ["multivariate-matrix"],
-      "capabilities": ["matrix-annotation", "significance-testing-overlay"],
-      "relevant": {"metric-heatmap-001": 2}
+      "capabilities": ["multi-product-comparison", "metric-calculation"],
+      "relevant": {"metric-bar-matrix-001": 2, "spatial-metric-matrix-001": 1}
     },
     {
       "id": "test-09",
@@ -81,7 +81,7 @@
       "purposes": ["error-distribution-analysis"],
       "data_structures": ["categorical-grouped", "station"],
       "capabilities": ["grouped-distribution-comparison"],
-      "relevant": {"error-boxplot-001": 2}
+      "relevant": {"error-boxplot-001": 2, "error-boxplot-002": 2}
     },
     {
       "id": "test-10",

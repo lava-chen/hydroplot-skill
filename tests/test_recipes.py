@@ -51,15 +51,15 @@ class TestRecipeScientificInvariants(unittest.TestCase):
         self.assertLess(stats["Neg"]["corr"], 0.0)
         plt.close(fig)
 
-    def test_density_scatter_pairwise_nan_and_kge_identity(self) -> None:
-        mod = _load_recipe("density-scatter-001")
+    def test_extreme_scatter_pairwise_nan_and_perfect_metrics(self) -> None:
+        mod = _load_recipe("extreme-scatter-001")
         obs = np.array([1.0, 2.0, 3.0, 4.0, np.nan, 5.0])
         pred = np.array([1.0, 2.0, 3.0, 4.0, 99.0, 5.0])
-        m = mod.compute_paired_metrics(obs, pred)
+        m = mod.compute_storm_scatter_metrics(obs, pred)
         self.assertEqual(m["n"], 5.0)
         self.assertAlmostEqual(m["cc"], 1.0, places=10)
         self.assertAlmostEqual(m["rmse"], 0.0, places=10)
-        self.assertAlmostEqual(m["kge_2009"], 1.0, places=10)
+        self.assertAlmostEqual(m["bias_pct"], 0.0, places=10)
 
     def test_zero_precipitation_dry_fraction_accounting(self) -> None:
         mod = _load_recipe("precip-cdf-quantile-001")

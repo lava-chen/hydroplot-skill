@@ -58,17 +58,17 @@ keywords:
   - station bias distribution
 
 source:
-  title: "HydroPlot Reference Pattern: Grouped Error Distribution Boxplot"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
-  year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-007"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  title: "TPHiPr: a long-term (1979–2020) high-accuracy precipitation dataset (1/30°, daily) for the Third Pole region based on high-resolution atmospheric modeling and dense observations"
+  authors: "Y. Jiang et al."
+  journal: "Earth System Science Data"
+  year: 2023
+  doi: "10.5194/essd-15-621-2023"
+  url: "https://doi.org/10.5194/essd-15-621-2023"
+  figure_number: "Figure 4"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/error-boxplot-001/preview.png
+image: images/error-boxplot-001.png
 recipe: recipes/error-boxplot-001/plot.py
 
 recipe_status: verified
@@ -101,3 +101,5 @@ Mean metrics hide spatial heterogeneity and bimodal error behavior across comple
 
 ## 8. Alternatives & Trade-offs
 - Use `spatial-error-001` when geographic location of errors matters more than statistical distribution by group.
+
+> **Original Figure Audit (Jiang et al., 2023, ESSD, Fig. 4)**: 1x3 station-level error boxplots across 966 independent gauges comparing ERA5_CNN vs. TPHiPr on (a) `Rbias (%)` (`-70` to `140`), (b) `RMSE (mm d^-1)` (`0` to `25`), and (c) `CC` (`0` to `1.0`), using crisp blue boxes, red median bars, and dashed black whiskers.

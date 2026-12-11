@@ -5,20 +5,20 @@
     {
       "id": "dev-01",
       "category": "zh_multi_condition",
-      "query": "多源降水产品精度验证 密度散点图",
+      "query": "多源降水产品精度验证 散点验证图",
       "purposes": ["model-evaluation", "product-comparison"],
       "data_structures": ["paired-observations"],
-      "capabilities": ["kernel-density-estimation", "metric-calculation"],
-      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 1}
+      "capabilities": ["paired-data-validation", "metric-calculation"],
+      "relevant": {"extreme-scatter-001": 2, "taylor-diagram-001": 2}
     },
     {
       "id": "dev-02",
       "category": "en_equivalent",
-      "query": "multi-product precipitation validation density scatter",
+      "query": "multi-product precipitation validation scatter",
       "purposes": ["model-evaluation", "product-comparison"],
       "data_structures": ["paired-observations"],
-      "capabilities": ["kernel-density-estimation", "metric-calculation"],
-      "relevant": {"density-scatter-001": 2, "taylor-diagram-001": 1}
+      "capabilities": ["paired-data-validation", "metric-calculation"],
+      "relevant": {"extreme-scatter-001": 2, "taylor-diagram-001": 2}
     },
     {
       "id": "dev-03",

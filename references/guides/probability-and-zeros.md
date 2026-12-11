@@ -14,3 +14,6 @@ Daily and sub-daily precipitation is **mixed discrete-continuous**: a point mass
    - Histograms of heavy-tailed rainfall are sensitive to bin width.
    - ECDF and complementary CDF ($1 - F(x)$ on log scale) expose upper-tail underestimation (common in satellite and reanalysis products) without binning artifacts.
 4. **Q-Q plot alignment**: Compute identical quantile grids (e.g., 1%–99.9% including 95th, 99th, 99.5th percentiles) and overlay the 1:1 identity line with identical axis limits.
+## Authoritative References & Verified Examples
+- **Wilks, D. S. (2019)**. *Statistical Methods in the Atmospheric Sciences* (4th ed.). Academic Press. (Mixed discrete–continuous precipitation distributions and empirical plotting positions.)
+- **Verified Catalog Examples**: `precip-pdf-intensity-001` (Jiang et al., 2023, *ESSD*, Fig. 15: log-intensity `PDF_frequency` vs `PDF_volume`), `precip-cdf-quantile-001` (Lyu et al., 2026, *ESSD Preprint*, Fig. 6: PDF + frequency bias + ECDF).

@@ -11,3 +11,6 @@
 3. **Explicit units**: Every axis and colorbar representing a physical quantity must include units in brackets or parentheses (e.g., `Precipitation (mm/day)`, `Bias (%)`).
 4. **White opaque background**: Set `facecolor='white'` (avoid unintended transparent backgrounds that break dark-mode viewers).
 5. **Reproducibility**: Save the exact plotting script alongside the figure, pin random seeds if any jitter/bootstrap is used, and record the HydroPlot catalog ID(s) referenced.
+## Authoritative References & Verified Examples
+- **AGU Graphics Requirements & EGU Copernicus Publications Guidelines**: >=300 DPI for raster/halftone figures, >=600 DPI for monochrome line art, embedded TrueType fonts (`pdf.fonttype = 42`), explicit physical units on every axis/colorbar.
+- **Automated Gate**: Always run `python3 scripts/check_figure.py <figure>` followed by direct visual inspection.

@@ -60,17 +60,17 @@ keywords:
   - skill summary
 
 source:
-  title: "HydroPlot Reference Pattern: Taylor Diagram (following Taylor, 2001)"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
+  title: "A multidimensional daily precipitation dataset (1998-2024) over the Third Pole with uncertainty estimates and precipitation phase information"
+  authors: "Lyu et al."
+  journal: "Earth System Science Data (Preprint)"
   year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-004"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  doi: "10.5194/essd-2026-377"
+  url: "https://doi.org/10.5194/essd-2026-377"
+  figure_number: "Figure 8"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/taylor-diagram-001/preview.png
+image: images/taylor-diagram-001.png
 recipe: recipes/taylor-diagram-001/plot.py
 
 recipe_status: verified
@@ -105,3 +105,5 @@ Taylor diagrams exploit the Law of Cosines ($E'^2 = \sigma_f^2 + \sigma_r^2 - 2\
 
 ## 8. Alternatives & Trade-offs
 - Pair with `density-scatter-001` or `metric-heatmap-001` to expose bias and categorical detection scores (POD/FAR/CSI).
+
+> **Original Figure Audit (Lyu et al., 2026, ESSD Preprint, Fig. 8)**: 2x2 seasonal Taylor diagrams (MAM, JJA, SON, DJF) comparing CRISP, IMERG, GSMaP, ERA5, and TPHiPr against the `obs` star on the x-axis, with dashed olive centered-RMSE contours, correlation ticks (`0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 0.99`), and distinct color+marker encodings per product.

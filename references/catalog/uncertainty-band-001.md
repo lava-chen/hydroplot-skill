@@ -60,17 +60,17 @@ keywords:
   - empirical coverage
 
 source:
-  title: "HydroPlot Reference Pattern: Nested Ensemble Uncertainty Bands"
-  authors: "HydroPlot Skill Contributors"
-  journal: "HydroPlot Synthetic Benchmark"
+  title: "A multidimensional daily precipitation dataset (1998-2024) over the Third Pole with uncertainty estimates and precipitation phase information"
+  authors: "Lyu et al."
+  journal: "Earth System Science Data (Preprint)"
   year: 2026
-  doi: ""
-  url: ""
-  figure_number: "Ref-009"
-  license: "MIT"
-  implementation_origin: "project-authored-reference"
+  doi: "10.5194/essd-2026-377"
+  url: "https://doi.org/10.5194/essd-2026-377"
+  figure_number: "Figure 9"
+  license: "CC BY 4.0"
+  implementation_origin: "original-figure-ccby4-with-project-authored-reproduction"
 
-image: recipes/uncertainty-band-001/preview.png
+image: images/uncertainty-band-001.png
 recipe: recipes/uncertainty-band-001/plot.py
 
 recipe_status: verified
@@ -104,3 +104,5 @@ Plotting 30–50 individual ensemble spaghetti lines obscures the central tenden
 
 ## 8. Alternatives & Trade-offs
 - Use `precip-timeseries-001` when comparing 2–4 distinct deterministic products rather than an ensemble distribution.
+
+> **Original Figure Audit (Lyu et al., 2026, ESSD Preprint, Fig. 9)**: 3-row uncertainty calibration composite: (a) spatial PICP (%) across gauges, (b) daily station time series with 5th–95th percentile prediction intervals framing observations, and (c) dual-axis bar+line chart of PICP (%) vs. average interval width (`mm/day`) stratified by precipitation intensity.

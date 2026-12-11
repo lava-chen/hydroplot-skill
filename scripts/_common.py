@@ -25,6 +25,7 @@ IMAGES_DIR = REFERENCES_DIR / "images"
 GUIDES_DIR = REFERENCES_DIR / "guides"
 TAXONOMY_PATH = REFERENCES_DIR / "taxonomy.yaml"
 SYNONYMS_PATH = REFERENCES_DIR / "synonyms.yaml"
+JOURNAL_WEIGHTS_PATH = REFERENCES_DIR / "journal_weights.yaml"
 CACHE_DIR = REPO_ROOT / ".hydroplot_cache"
 
 
@@ -222,6 +223,26 @@ def load_synonyms(path: Path = SYNONYMS_PATH) -> list[dict[str, Any]]:
         return []
     groups = data.get("groups", [])
     return groups if isinstance(groups, list) else []
+
+
+def load_journal_weights(path: Path = JOURNAL_WEIGHTS_PATH) -> tuple[float, dict[str, float]]:
+    """Return (default_weight, {journal_lower: weight}) from references/journal_weights.yaml."""
+    if not path.exists():
+        return 0.60, {}
+    data = load_yaml_file(path)
+    if not isinstance(data, dict):
+        return 0.60, {}
+    default_w = float(data.get("default_weight", 0.60))
+    mapping: dict[str, float] = {}
+    tiers = data.get("tiers") or {}
+    if isinstance(tiers, dict):
+        for tier_spec in tiers.values():
+            if not isinstance(tier_spec, dict):
+                continue
+            w = float(tier_spec.get("weight", default_w))
+            for j in ensure_list(tier_spec.get("journals")):
+                mapping[j.strip().lower()] = w
+    return default_w, mapping
 
 
 def load_all_catalog_entries(catalog_dir: Path = CATALOG_DIR) -> list[dict[str, Any]]:

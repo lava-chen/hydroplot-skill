@@ -119,10 +119,14 @@ def validate_repository(
         source = entry.get("source")
         if isinstance(source, dict):
             doi = str(source.get("doi") or "").strip().lower()
+            fig_num = str(source.get("figure_number") or "").strip().lower()
             if doi:
-                if doi in seen_dois:
-                    warnings.append(f"[{rel}] Duplicate DOI '{doi}' across catalog entries")
-                seen_dois.add(doi)
+                doi_fig_key = f"{doi}#{fig_num}" if fig_num else doi
+                if doi_fig_key in seen_dois:
+                    warnings.append(
+                        f"[{rel}] Duplicate (DOI, figure_number) '{doi_fig_key}' across catalog entries"
+                    )
+                seen_dois.add(doi_fig_key)
             lic = str(source.get("license") or "").strip()
             if not lic:
                 errors.append(

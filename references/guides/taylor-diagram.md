@@ -20,3 +20,6 @@ $$E'^2 = \sigma_f^2 + \sigma_r^2 - 2 \sigma_f \sigma_r R$$
 - Plotting total RMSE contours centered at $(\sigma_r, 0)$ instead of centered RMSD ($E'$).
 - Using `R^2` instead of `R` for $\arccos(\cdot)$, which destroys the geometric identity.
 - Ignoring mean bias and declaring a biased model "accurate" because it lies near the reference point.
+## Authoritative References & Verified Examples
+- **Taylor, K. E. (2001)**. Summarizing multiple aspects of model performance in a single diagram. *Journal of Geophysical Research: Atmospheres*, 106(D7), 7183–7192. `https://doi.org/10.1029/2000JD900719`
+- **Verified Catalog Example**: `taylor-diagram-001` (Lyu et al., 2026, *ESSD Preprint*, Fig. 8, seasonal 2×2 Taylor diagrams across MAM/JJA/SON/DJF).

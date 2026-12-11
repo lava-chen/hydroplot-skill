@@ -12,15 +12,15 @@
 
 ## 真实闭环图表展示（本地实际运行验证）
 
-仓库内置 **15 个已实际执行并验证的科研图表知识单元**（12 个 MIT 自主合成水文基准模板 + 3 个 *Earth System Science Data* CC BY 4.0 真实论文参考图与参数化复现），以及完整端到端示例 [`examples/multi_product_precip_evaluation/`](examples/multi_product_precip_evaluation/)：自动执行能力感知检索，组合 `density-scatter-001` 与 `taylor-diagram-001` 处理含缺失值（NaN）和零降水的配对观测数据，输出 300 DPI 出版级图表并运行 `scripts/check_figure.py` 验证。
+仓库内置 **15 个已实际执行并验证的科研图表知识单元——100% 源自真实 CC BY 4.0 *Earth System Science Data (ESSD)* 发表论文**（包含合法裁剪的原图截图、精确坐标轴与视觉拆解、参数化复现代码与 300 DPI 预览图），以及完整端到端示例 [`examples/multi_product_precip_evaluation/`](examples/multi_product_precip_evaluation/)。
 
-| 多源降水密度散点图 (`density-scatter-001`) | 归一化泰勒图 (`taylor-diagram-001`) |
+| 多区域多指标水平箱线图矩阵 (`error-boxplot-002`, Hu et al. 2025 ESSD) | 对数强度轴频率+水量双 PDF (`precip-pdf-intensity-001`, Jiang et al. 2023 ESSD) |
 |---|---|
-| ![密度散点图](references/recipes/density-scatter-001/preview.png) | ![泰勒图](references/recipes/taylor-diagram-001/preview.png) |
+| ![水平箱线图矩阵](references/recipes/error-boxplot-002/preview.png) | ![降水强度双PDF](references/recipes/precip-pdf-intensity-001/preview.png) |
 
-| 极端降水时空演化多面板图 (`extreme-precip-001`) | 流域地形高程与站点分布图 (`basin-stations-001`) |
+| 连续+分类六指标柱状对比 (`metric-bar-matrix-001`, Lyu et al. 2026 ESSD Preprint) | 多指标空间相对性能矩阵 (`spatial-metric-matrix-001`, Zhang et al. 2026 ESSD Preprint) |
 |---|---|
-| ![极端降水图](references/recipes/extreme-precip-001/preview.png) | ![流域站点图](references/recipes/basin-stations-001/preview.png) |
+| ![六指标对比](references/recipes/metric-bar-matrix-001/preview.png) | ![空间性能矩阵](references/recipes/spatial-metric-matrix-001/preview.png) |
 
 完整 15 个知识单元与 9 份专业领域指南见 [`references/INDEX.md`](references/INDEX.md)。
 
@@ -32,7 +32,7 @@
 
 1. **渐进式披露（Progressive Disclosure）**：标准精简 Frontmatter（`L0`）→ 高度聚焦的 `SKILL.md` 流程（`L1`）→ 按需检索 Top-K 参考图、参数化代码与领域指南（`L2`–`L3`）。
 2. **极致轻量化**：核心脚本（`search.py`, `validate.py`, `build_index.py`, `add.py`, `check_figure.py`）**仅依赖 Python 3.10+ 标准库即可运行**（零强制外部依赖），仅在执行绘图 recipe 时按需使用 `matplotlib`/`numpy`/`scipy`。
-3. **能力感知检索**：融合中英文同义词扩展、SQLite FTS5/BM25（内置纯 Python BM25 降级）、结构化字段匹配、所需能力覆盖率与不兼容限制冲突检测。
+3. **能力与期刊权重综合检索**：融合中英文同义词扩展、SQLite FTS5/BM25（内置纯 Python BM25 降级）、科研目的匹配、数据结构兼容性、所需能力覆盖率、不兼容限制冲突惩罚以及可配置的**期刊权威权重**（[`references/journal_weights.yaml`](references/journal_weights.yaml)，严格受基础相关性门控，只做质量加权与同分排序，绝不压倒任务匹配度）。
 4. **可执行经验**：提供参数化可复用科研绘图函数，内置精确水文统计公式（如 KGE'09、Taylor 居中 RMSD 恒等式、零降水干日比例分离）与色觉障碍友好色板。
 5. **两阶段验证（L4）**：明确区分程序自动检查（`scripts/check_figure.py`）与必须进行的直接视觉+科学正确性检查，严禁以“图好看”代替科研正确。
 
@@ -68,7 +68,7 @@ python3 scripts/validate.py
 python3 scripts/build_index.py
 
 # 4. 对输出图表执行程序自动检查
-python3 scripts/check_figure.py references/recipes/density-scatter-001/preview.png
+python3 scripts/check_figure.py references/recipes/error-boxplot-002/preview.png
 ```
 
 ---
@@ -79,11 +79,11 @@ python3 scripts/check_figure.py references/recipes/density-scatter-001/preview.p
 
 | 检索模式 | Recall@3 | Precision@3 | MRR@3 | nDCG@3 | Top-1 能力覆盖 | 不兼容候选率 | 无关查询拒答 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `keyword` | 0.621 | 0.424 | 0.818 | 0.731 | 0.900 | 0.030 | 1.000 |
-| `bm25` | 0.697 | 0.530 | 0.849 | 0.768 | 0.909 | 0.000 | 1.000 |
-| `bm25_struct` | 0.773 | 0.455 | 0.909 | 0.848 | 1.000 | 0.000 | 1.000 |
-| `bm25_struct_syn` | 0.727 | 0.455 | 0.909 | 0.819 | 1.000 | 0.091 | 1.000 |
-| `capability_aware` | **0.803** | **0.485** | **0.955** | **0.886** | **1.000** | 0.030 | **1.000** |
+| `keyword` | 0.667 | 0.485 | 0.849 | 0.753 | 0.900 | 0.030 | 1.000 |
+| `bm25` | 0.651 | 0.591 | 0.849 | 0.739 | 0.864 | 0.030 | 1.000 |
+| `bm25_struct` | 0.803 | 0.545 | 0.955 | 0.872 | 1.000 | 0.000 | 1.000 |
+| `bm25_struct_syn` | 0.849 | 0.576 | 0.894 | 0.877 | 0.909 | 0.030 | 1.000 |
+| `capability_aware` | **0.833** | **0.576** | **0.955** | **0.907** | **1.000** | **0.000** | **1.000** |
 
 原始数据见 [`evals/results/retrieval_benchmark.json`](evals/results/retrieval_benchmark.json) 与 [`evals/results/retrieval_summary.md`](evals/results/retrieval_summary.md)。
 
