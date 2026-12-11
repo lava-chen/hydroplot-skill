@@ -50,6 +50,11 @@ class TestHydroPlotCore(unittest.TestCase):
         self.assertEqual(set(parsed.keys()), set(official.keys()))
         self.assertEqual(parsed["types"], official["types"])
 
+        skill_raw = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+        skill_parsed = _fallback_yaml_load(skill_raw)
+        self.assertEqual(skill_parsed["name"], "hydroplot-skill")
+        self.assertGreater(len(str(skill_parsed["description"])), 50)
+
     def test_search_fts5_and_python_fallback_consistency(self) -> None:
         r_fts = search_catalog(
             query="多源降水产品精度验证",

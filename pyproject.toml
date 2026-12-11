@@ -34,6 +34,10 @@ dev = [
     "ruff>=0.4",
 ]
 
+[tool.setuptools]
+packages = []
+py-modules = []
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

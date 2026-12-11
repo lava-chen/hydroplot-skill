@@ -160,7 +160,18 @@ def _fallback_yaml_load(text: str) -> Any:
             key = key.strip()
             val_part = val_part.strip()
             idx += 1
-            if val_part:
+            if val_part in (">", "|", ">-", "|-"):
+                block_lines: list[str] = []
+                while idx < n:
+                    nxt = lines[idx]
+                    nxt_indent = len(nxt) - len(nxt.lstrip(" "))
+                    if nxt_indent <= cur_indent:
+                        break
+                    block_lines.append(nxt.strip())
+                    idx += 1
+                joiner = " " if val_part.startswith(">") else "\n"
+                result[key] = joiner.join(block_lines).strip()
+            elif val_part:
                 result[key] = _parse_scalar(val_part)
             elif idx < n and (len(lines[idx]) - len(lines[idx].lstrip(" "))) > cur_indent:
                 sub_val, idx = parse_block(idx, cur_indent + 1)
